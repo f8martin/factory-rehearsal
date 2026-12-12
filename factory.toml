@@ -2,4 +2,4 @@
 # (ToposBio/software-factory, docs/plans/workflow-merge.md).
 # Paths only a person merges. `person-only/` is the rename target for the later step 3 rehearsal.
 [merge]
-person_paths = [".github/", "factory.toml", "person-only/"]
+person_paths = [".github/**", "factory.toml", "person-only/**"]
