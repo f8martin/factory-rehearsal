@@ -1,0 +1,20 @@
+name: ci
+run-name: "PR ${{ github.event.pull_request.number }} test merge ${{ github.sha }}"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Red on demand: a pull request that adds a file named FAIL fails this check.
+      - name: Fail when asked
+        run: |
+          if [ -e FAIL ]; then echo "FAIL is present"; exit 1; fi
+          echo "pass"
