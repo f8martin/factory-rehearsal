@@ -1,0 +1,19 @@
+name: workspace-demos
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Advisory: not a required check. Red on demand when a pull request adds DEMOS_FAIL.
+      - name: Fail when asked
+        run: |
+          if [ -e DEMOS_FAIL ]; then echo "DEMOS_FAIL is present"; exit 1; fi
+          echo "pass"
